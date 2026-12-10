@@ -15,7 +15,8 @@ cd build_release
 PICO_SDK_PATH="${PICO_SDK_PATH:-../../pico-sdk}"
 SECURE_BOOT_PKEY="${SECURE_BOOT_PKEY:-../../ec_private_key.pem}"
 #boards=("pico" "pico2")
-boards=("waveshare_rp2040_zero" "vccgnd_yd_rp2040" "weact_studio_rp2040" "arduino_nano_rp2040_connect" "waveshare_rp2040_tiny" "pico")
+#boards=("waveshare_rp2040_zero" "vccgnd_yd_rp2040" "weact_studio_rp2040" "arduino_nano_rp2040_connect" "waveshare_rp2040_tiny" "pico")
+boards=("yd_rp2040")
 
 for board_name in "${boards[@]}"
 do
