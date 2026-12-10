@@ -12,11 +12,15 @@ jobs:
         with:
           submodules: 'recursive'
 
+      - name: Patch button to GPIO 24 (USR)
+        run: |
+          sed -i 's/return picok_get_bootsel_button();/static bool inited = false; if (!inited) { gpio_init(24); gpio_set_dir(24, GPIO_IN); gpio_pull_up(24); inited = true; } return !gpio_get(24);/' pico-keys-sdk/src/button.c
+
       - name: Install dependencies and Pico SDK
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib build-essential python3
-          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git ../pico-sdk
+          git clone --depth 1 --branch 2.1.1 https://github.com ../pico-sdk
           cd ../pico-sdk && git submodule update --init
 
       - name: Build firmware
