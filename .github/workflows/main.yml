@@ -21,7 +21,7 @@ jobs:
 
       - name: Build firmware
         env:
-          PICO_SDK_PATH: ../pico-sdk
+          PICO_SDK_PATH: ${{ github.workspace }}/../pico-sdk
         run: |
           chmod +x ./build_pico_fido.sh
           ./build_pico_fido.sh
