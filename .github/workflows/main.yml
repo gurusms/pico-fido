@@ -14,8 +14,7 @@ jobs:
 
       - name: Patch button to GPIO 24 (USR)
         run: |
-          sed -i 's/picok_get_bootsel_button(void)/__attribute__((unused)) picok_get_bootsel_button(void)/' pico-keys-sdk/src/button.c
-          sed -i 's/return picok_get_bootsel_button();/static bool inited = false; if (!inited) { gpio_init(24); gpio_set_dir(24, GPIO_IN); gpio_pull_up(24); inited = true; } return !gpio_get(24);/' pico-keys-sdk/src/button.c
+          sed -i 's/return picok_get_bootsel_button();/(void)picok_get_bootsel_button; static bool inited = false; if (!inited) { gpio_init(24); gpio_set_dir(24, GPIO_IN); gpio_pull_up(24); inited = true; } return !gpio_get(24);/' pico-keys-sdk/src/button.c
 
       - name: Install dependencies and Pico SDK
         run: |
