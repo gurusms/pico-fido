@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib build-essential python3
-          git clone --depth 1 --branch 2.1.1 https://github.com ../pico-sdk
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git ../pico-sdk
           cd ../pico-sdk && git submodule update --init
 
       - name: Build firmware
