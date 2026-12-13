@@ -31,9 +31,9 @@ else()
 
     project(pico_fido C CXX ASM)
 
-    add_compile_definitions(PICO_DEFAULT_LED_PIN=25)
-    add_compile_definitions(PICO_DEFAULT_WS2812_PIN=23)
-    add_compile_definitions(BUTTON_PIN=24)
+#    add_compile_definitions(PICO_DEFAULT_LED_PIN=25)
+#    add_compile_definitions(PICO_DEFAULT_WS2812_PIN=23)
+#    add_compile_definitions(BUTTON_PIN=24)
     add_compile_definitions(FORCE_BUTTON_WAIT=1)
 
     set(CMAKE_C_STANDARD 11)
