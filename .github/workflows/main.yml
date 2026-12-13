@@ -10,7 +10,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: v7.6
+          repository: polhenarejos/pico-fido
+          ref: '7.6'
           submodules: 'recursive'
 
       - name: Patch button to GPIO 24 (USR)
