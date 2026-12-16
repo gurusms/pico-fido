@@ -1,0 +1,73 @@
+name: Build Custom Boards
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+
+      - name: Patch button to GPIO 29 (USR)
+        run: |
+          sed -i 's/return picok_get_bootsel_button();/(void)picok_get_bootsel_button; static bool inited = false; if (!inited) { gpio_init(29); gpio_set_dir(29, GPIO_IN); gpio_pull_up(29); inited = true; } return !gpio_get(29);/' pico-keys-sdk/src/button.c
+
+      - name: Install dependencies and Pico SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib build-essential python3
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git ../pico-sdk
+          cd ../pico-sdk && git submodule update --init
+
+      - name: Build firmware
+        env:
+          PICO_SDK_PATH: ${{ github.workspace }}/../pico-sdk
+        run: |
+          chmod +x ./build_pico_fido.sh
+          ./build_pico_fido.sh
+
+      - name: Upload UF2 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: pico-fido-custom-uf2
+          path: release/*.uf2name: Build Custom Boards
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+
+      - name: Patch button to GPIO 29 (USR)
+        run: |
+          sed -i 's/return picok_get_bootsel_button();/(void)picok_get_bootsel_button; static bool inited = false; if (!inited) { gpio_init(29); gpio_set_dir(29, GPIO_IN); gpio_pull_up(29); inited = true; } return !gpio_get(29);/' pico-keys-sdk/src/button.c
+
+      - name: Install dependencies and Pico SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib build-essential python3
+          git clone --depth 1 --branch 2.1.1 https://github.com/raspberrypi/pico-sdk.git ../pico-sdk
+          cd ../pico-sdk && git submodule update --init
+
+      - name: Build firmware
+        env:
+          PICO_SDK_PATH: ${{ github.workspace }}/../pico-sdk
+        run: |
+          chmod +x ./build_pico_fido.sh
+          ./build_pico_fido.sh
+
+      - name: Upload UF2 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: pico-fido-custom-uf2
+          path: release/*.uf2
